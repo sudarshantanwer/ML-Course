@@ -1,256 +1,155 @@
-# Machine Learning Course Boilerplate
+# ML Course - Social Media Data Analysis Project
 
-A comprehensive Python boilerplate for machine learning projects, designed to help you quickly start experimenting with ML algorithms and techniques.
+This project demonstrates data fetching from APIs, data processing, and visualization using Python. It fetches social media-like data from JSONPlaceholder API, processes it, and creates visualizations to analyze user distribution by cities.
 
-## 🚀 Features
+## 📋 Project Overview
 
-- **Complete ML Pipeline**: Data loading, preprocessing, model training, and evaluation
-- **Multiple Algorithms**: Support for classification and regression tasks
-- **Data Generation**: Built-in tools to generate various types of sample datasets
-- **Visualization**: Comprehensive plotting and analysis tools
-- **Utility Functions**: Common ML utilities like model saving/loading, outlier detection, etc.
-- **Best Practices**: Clean, modular code following ML best practices
+The project consists of two main components:
+- **Data Fetching**: Retrieves posts and users data from JSONPlaceholder API
+- **Data Analysis**: Processes the data and creates visualizations showing city distribution
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.7 or higher
+- Git (for cloning the repository)
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-repository-url>
+cd "ML Course"
+```
+
+### 2. Create and Activate Virtual Environment
+
+#### On macOS/Linux:
+```bash
+# Create virtual environment
+python3 -m venv ml_course_env
+
+# Activate virtual environment
+source ml_course_env/bin/activate
+```
+
+#### On Windows:
+```bash
+# Create virtual environment
+python -m venv ml_course_env
+
+# Activate virtual environment
+ml_course_env\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## 📦 Dependencies
+
+The project uses the following Python packages:
+- `pandas>=2.0.0` - Data manipulation and analysis
+- `matplotlib>=3.5.0` - Data visualization
+- `requests>=2.28.0` - HTTP requests for API calls
+
+## 🔧 Usage
+
+### Step 1: Fetch Data from API
+
+Run the data fetching script to download and merge posts and users data:
+
+```bash
+python fetch_data_api.py
+```
+
+**What this script does:**
+- Fetches posts data from `https://jsonplaceholder.typicode.com/posts`
+- Fetches users data from `https://jsonplaceholder.typicode.com/users`
+- Merges the datasets based on user ID
+- Saves the merged data to `datasets/social_media_data.csv`
+- Creates the `datasets/` directory if it doesn't exist
+
+### Step 2: Analyze and Visualize Data
+
+Run the data analysis script to process the data and create visualizations:
+
+```bash
+python consume_data_api.py
+```
+
+**What this script does:**
+- Loads the social media data from the CSV file
+- Extracts city information from the address field
+- Counts posts by city and identifies the top 10 cities
+- Creates a pie chart visualization showing the distribution
+- Displays the chart using matplotlib
 
 ## 📁 Project Structure
 
 ```
 ML Course/
-├── main.py              # Main ML pipeline script
-├── utils.py             # Utility functions for ML tasks
-├── data_generator.py    # Generate sample datasets
-├── requirements.txt     # Python dependencies
-├── README.md           # This file
-├── data/               # Generated datasets (created automatically)
-└── models/             # Saved models (created automatically)
+├── README.md                    # Project documentation
+├── requirements.txt             # Python dependencies
+├── fetch_data_api.py           # Data fetching script
+├── consume_data_api.py         # Data analysis and visualization script
+└── datasets/
+    └── social_media_data.csv   # Generated dataset (after running fetch script)
 ```
 
-## 🛠️ Setup
+## 📊 Expected Output
 
-### 1. Install Dependencies
+After running both scripts, you will:
 
-```bash
-# Install required packages
-pip install -r requirements.txt
-```
+1. **Data File**: A CSV file (`datasets/social_media_data.csv`) containing merged posts and users data
+2. **Visualization**: A pie chart showing the top 10 cities by number of posts
+3. **Data Insights**: Visual representation of user distribution across different cities
 
-### 2. Run the Main Script
+## 🛠️ Troubleshooting
 
-```bash
-# Run the complete ML pipeline with sample data
-python main.py
-```
+### Common Issues:
 
-### 3. Generate Custom Datasets
+1. **Import Error**: Make sure you've activated the virtual environment and installed all dependencies
+   ```bash
+   source ml_course_env/bin/activate  # On macOS/Linux
+   pip install -r requirements.txt
+   ```
 
-```bash
-# Generate various types of sample datasets
-python data_generator.py
-```
+2. **File Not Found Error**: Ensure you run `fetch_data_api.py` before `consume_data_api.py`
 
-## 📊 What's Included
+3. **API Connection Issues**: Check your internet connection if the data fetching fails
 
-### Main Pipeline (`main.py`)
+4. **Display Issues**: If the plot doesn't show, you might need to install additional GUI backends:
+   ```bash
+   pip install tkinter  # Usually comes with Python
+   ```
 
-The main script provides a complete ML pipeline with:
+## 🔄 Workflow
 
-- **Data Loading**: Load from CSV files or generate sample data
-- **Exploratory Data Analysis**: Statistical summaries, correlations, visualizations
-- **Data Preprocessing**: Scaling, encoding, train/test splitting
-- **Model Training**: Multiple algorithms with cross-validation
-- **Model Evaluation**: Comprehensive metrics and visualizations
-- **Feature Importance**: Analysis of feature contributions
-
-**Supported Algorithms:**
-- **Classification**: Random Forest, Logistic Regression, SVM
-- **Regression**: Random Forest, Linear Regression, SVR
-
-### Utility Functions (`utils.py`)
-
-Essential ML utilities including:
-
-- **Model Management**: Save/load trained models
-- **Visualization**: ROC curves, precision-recall curves, learning curves
-- **Data Analysis**: Outlier detection, feature distributions
-- **Feature Engineering**: Polynomial features, scaling
-- **Metrics**: Comprehensive evaluation metrics
-
-### Data Generator (`data_generator.py`)
-
-Generate various types of datasets for experimentation:
-
-- **Classification Data**: Multi-class problems with configurable complexity
-- **Regression Data**: Continuous target variables with noise
-- **Clustering Data**: Blob-like clusters for unsupervised learning
-- **Non-linear Data**: Circles, moons, S-curves, Swiss rolls
-- **Time Series Data**: Trend + seasonality + noise
-- **Imbalanced Data**: Datasets with class imbalance
-- **Missing Data**: Datasets with missing values
-
-## 🎯 Quick Start Examples
-
-### Example 1: Basic Classification
-
-```python
-from main import MLPipeline
-
-# Initialize pipeline for classification
-pipeline = MLPipeline(task_type='classification')
-
-# Load or generate data
-pipeline.load_data(generate_sample=True)
-
-# Run complete pipeline
-pipeline.explore_data()
-pipeline.preprocess_data()
-pipeline.train_models()
-pipeline.evaluate_model()
-pipeline.feature_importance()
-```
-
-### Example 2: Custom Dataset
-
-```python
-from data_generator import DataGenerator
-
-# Create data generator
-generator = DataGenerator(random_state=42)
-
-# Generate imbalanced classification data
-data = generator.generate_imbalanced_data(
-    n_samples=1000, 
-    imbalance_ratio=0.1
-)
-
-# Save to file
-generator.save_dataset(data, "my_custom_dataset")
-
-# Use with pipeline
-pipeline = MLPipeline(task_type='classification')
-pipeline.load_data(data_path="data/my_custom_dataset.csv")
-```
-
-### Example 3: Model Utilities
-
-```python
-from utils import save_model, load_model, plot_roc_curve
-
-# After training a model
-save_model(trained_model, "my_best_model")
-
-# Later, load the model
-loaded_model = load_model("my_best_model")
-
-# Plot ROC curve for binary classification
-y_pred_proba = model.predict_proba(X_test)[:, 1]
-plot_roc_curve(y_test, y_pred_proba)
-```
-
-## 📈 Sample Outputs
-
-When you run the main script, you'll get:
-
-1. **Data Exploration**:
-   - Dataset statistics and info
-   - Correlation heatmaps
-   - Target distribution plots
-
-2. **Model Training**:
-   - Cross-validation scores for multiple algorithms
-   - Best model selection
-
-3. **Model Evaluation**:
-   - **Classification**: Accuracy, precision, recall, F1-score, confusion matrix
-   - **Regression**: R², MSE, RMSE, MAE, prediction plots
-
-4. **Feature Analysis**:
-   - Feature importance rankings
-   - Feature importance plots
-
-## 🔧 Customization
-
-### Adding New Algorithms
-
-To add new algorithms, modify the `train_models()` method in `main.py`:
-
-```python
-# For classification
-models = {
-    'Random Forest': RandomForestClassifier(n_estimators=100, random_state=42),
-    'Logistic Regression': LogisticRegression(random_state=42, max_iter=1000),
-    'SVM': SVC(random_state=42),
-    'Your New Model': YourNewClassifier()  # Add here
-}
-```
-
-### Custom Data Loading
-
-To load your own data, ensure it's in CSV format with:
-- Features in columns
-- Target variable in a column named 'target'
-- No missing values (or handle them in preprocessing)
-
-```python
-pipeline = MLPipeline(task_type='classification')
-pipeline.load_data(data_path="path/to/your/data.csv")
-```
-
-### Hyperparameter Tuning
-
-Use the utility functions for hyperparameter optimization:
-
-```python
-from utils import plot_validation_curve
-from sklearn.ensemble import RandomForestClassifier
-
-# Example: Tune n_estimators for Random Forest
-model = RandomForestClassifier(random_state=42)
-param_range = [10, 50, 100, 200, 500]
-
-plot_validation_curve(
-    model, X_train, y_train,
-    param_name='n_estimators',
-    param_range=param_range
-)
-```
-
-## 📚 Learning Resources
-
-This boilerplate is designed to help you learn ML concepts:
-
-1. **Start with `main.py`** to understand the complete ML workflow
-2. **Explore `data_generator.py`** to understand different types of ML problems
-3. **Use `utils.py`** to dive deeper into model evaluation and analysis
-4. **Experiment** with different datasets and algorithms
+1. **Setup**: Clone repo → Create virtual environment → Install dependencies
+2. **Data Collection**: Run `fetch_data_api.py` to get fresh data
+3. **Analysis**: Run `consume_data_api.py` to analyze and visualize
+4. **Iteration**: Modify scripts as needed for different analyses
 
 ## 🤝 Contributing
 
-Feel free to extend this boilerplate with:
-- Additional algorithms (XGBoost, LightGBM, Neural Networks)
-- More data preprocessing techniques
-- Advanced visualization functions
-- Deep learning pipelines
-- Time series analysis tools
+Feel free to fork this project and submit pull requests for improvements or additional features.
 
 ## 📝 Notes
 
-- All random operations use `random_state=42` for reproducibility
-- Models and datasets are automatically saved in respective directories
-- The code includes extensive comments and docstrings for learning
-- Visualizations use seaborn style for better aesthetics
+- The JSONPlaceholder API provides fake data for testing and prototyping
+- The dataset includes user information like names, emails, addresses, and their associated posts
+- The visualization focuses on geographical distribution of users by city
+- Data is automatically saved in CSV format for further analysis
 
-## 🐛 Troubleshooting
+## 🚪 Deactivating Virtual Environment
 
-**Common Issues:**
+When you're done working on the project:
 
-1. **Import Errors**: Make sure all dependencies are installed via `pip install -r requirements.txt`
-2. **Memory Issues**: Reduce dataset size in data generation functions
-3. **Plotting Issues**: Ensure you have a display available for matplotlib
+```bash
+deactivate
+```
 
-**Performance Tips:**
-- Use `n_jobs=-1` in sklearn functions for parallel processing
-- Consider using `joblib` for model persistence with large models
-- Use `StandardScaler` for algorithms sensitive to feature scales
-
----
-
-Happy Machine Learning! 🤖✨
+This will return you to your system's default Python environment.
